@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2f6a14663957">
 </head>
 <body>
     <div class="page-glow page-glow-a"></div>
@@ -98,8 +98,12 @@
                 <div class="finder-shell">
                     <label class="control-field control-search">
                         <span>搜尋關鍵字</span>
-                        <input type="search" maxlength="80" id="search-bar" placeholder="試試「四季春」或「50嵐 波霸」">
+                        <input type="search" maxlength="80" id="search-bar" aria-describedby="search-hint" placeholder="試試「四季春」或「50嵐 波霸」">
                     </label>
+                    <div class="search-steps">
+                        <span id="search-hint">按 Enter 跳到結果</span>
+                        <a id="quick-results" href="#results">看結果</a>
+                    </div>
                     <div class="route-buttons finder-route-buttons" id="finder-route-buttons" role="group" aria-label="口味與快速篩選"></div>
                     <div class="controls-grid">
                         <label class="control-field"><span>預算上限 NT$</span>
@@ -318,6 +322,6 @@
     </footer>
 
     <script src="catalog.js?v=ad4d1f9b36e0"></script>
-    <script src="script.js?v=cd174fe070f5"></script>
+    <script src="script.js?v=301f55f2bfdb"></script>
 </body>
 </html>

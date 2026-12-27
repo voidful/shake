@@ -1165,7 +1165,26 @@ button {
 .stat-label { font-size: .87rem; }
 .section-finder { padding-top: 32px; }
 .finder-shell { padding: clamp(16px, 3vw, 32px); }
-.finder-route-buttons { margin: 18px 0; gap: 8px; }
+.search-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+#search-hint { color: var(--ink-soft); font-size: .93rem; }
+#quick-results {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    color: #225f46;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    font-weight: 700;
+}
+.finder-route-buttons { margin: 8px 0 18px; gap: 8px; }
 .finder-route-buttons .route-button {
     min-height: 44px;
     justify-content: center;

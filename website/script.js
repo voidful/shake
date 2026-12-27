@@ -108,7 +108,11 @@ function start([raw, manual, refs]) {
         moveTo("search-bar");
     }
     $("clear-filters").onclick = reset;
-    $("to-results").onclick = event => {
+    const links = [$("quick-results"), $("to-results")];
+    function showResultAction(text) {
+        for (const link of links) link.textContent = text;
+    }
+    for (const link of links) link.onclick = event => {
         event.preventDefault();
         moveTo("results");
     };
@@ -158,11 +162,11 @@ function start([raw, manual, refs]) {
         $("results-helper").textContent = state.source === "all"
             ? "含程式組合，標示「模擬」者僅供示範，無法建立點單。"
             : "牌價按地區顯示。一般估價與估計熱量來自舊資料，不隨點單調整。";
-        $("to-results").textContent = bad ? "預算請填 0–9999 整數" : `看 ${number(matches.length)} 杯 ↓`;
+        showResultAction(bad ? "預算請填 0–9999 整數" : `看 ${number(matches.length)} 杯 ↓`);
         if (!matches.length) {
             const areas = bad ? [] : Catalog.matchingRegions(rows, state, refs.regions);
             if (areas.length) {
-                $("to-results").textContent = `查看 ${areas.length} 個符合預算的地區 ↓`;
+                showResultAction(`查看 ${areas.length} 個符合預算的地區 ↓`);
                 $("results-count").textContent = state.region
                     ? "所選地區沒有符合的飲料。其他地區有符合預算的牌價，請選實際購買地區。"
                     : "各區價格不同，未選地區時依最高價篩選。請選符合預算的購買地區。";
@@ -281,10 +285,13 @@ function start([raw, manual, refs]) {
 
 Promise.all(["drink-database", "finder-index", "menu-sources"].map(load)).then(start).catch(() => {
     $("results-count").textContent = "載入失敗，請檢查網路或從專案根目錄啟動 HTTP 伺服器。";
-    $("to-results").textContent = "重新載入";
-    $("to-results").href = location.href;
-    $("to-results").onclick = event => {
-        event.preventDefault();
-        location.reload();
-    };
+    for (const id of ["quick-results", "to-results"]) {
+        const link = $(id);
+        link.textContent = "重新載入";
+        link.href = location.href;
+        link.onclick = event => {
+            event.preventDefault();
+            location.reload();
+        };
+    }
 });
