@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>搖杯誌 SHAKE | 台灣手搖杯指南</title>
-    <meta name="description" content="不是只列出飲品，而是帶你看懂台灣手搖杯產業，從品牌風格、類型圖鑑到價格與熱量，找到真正適合你的那杯。">
+    <meta name="description" content="依口味和預算挑台灣手搖飲，對照菜單出處、分區牌價和估價，整理一份可複製的點單。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -15,6 +15,7 @@
     <div class="page-glow page-glow-b"></div>
     <div class="page-texture"></div>
 
+    <a class="skip" href="#search-bar">跳到搜尋飲料</a>
     <nav class="site-nav" id="site-nav">
         <div class="container nav-inner">
             <a class="site-logo" href="#top">
@@ -26,84 +27,146 @@
                 <a href="#industry">產業風景</a>
                 <a href="#formula">選杯公式</a>
                 <a href="#atlas">類型圖鑑</a>
-                <a href="#finder">找飲料</a>
             </div>
 
-            <a class="nav-cta" href="#finder">找一杯適合的</a>
+            <a class="nav-cta" href="#finder">找飲料</a>
         </div>
     </nav>
 
     <main>
         <section class="hero" id="top">
             <div class="container hero-layout">
-                <div class="hero-copy reveal">
+                <div class="hero-copy">
                     <div class="eyebrow">TAIWAN BUBBLE TEA FIELD GUIDE</div>
-                    <h1>不是只列出品項，而是帶你看懂 <em>台灣手搖杯產業</em></h1>
-                    <p class="hero-description">
-                        從品牌風格、類型差異、甜度與熱量變化開始理解，最後再回到資料庫找那一杯真正適合你的手搖。
-                        你不需要先知道要點什麼，只要先知道今天想喝什麼感覺。
-                    </p>
-
+                    <h1>今天想喝<br><em>哪一杯？</em></h1>
+                    <p class="hero-description">挑口味、抓預算，帶著甜度和冰量去點單。先看清楚哪些有門市牌價，哪些只有估價。</p>
                     <div class="hero-actions">
-                        <a class="button button-primary" href="#formula">先學怎麼選</a>
-                        <a class="button button-secondary" href="#finder">直接找飲料</a>
+                        <a class="button button-primary" href="#finder">直接找飲料 ↓</a>
+                        <a class="button button-secondary" href="#atlas">依類型瀏覽</a>
                     </div>
-
                     <div class="hero-stats">
-                        <article class="stat-card">
-                            <span class="stat-value" id="stat-brands">300+</span>
-                            <span class="stat-label">收錄品牌</span>
-                        </article>
-                        <article class="stat-card">
-                            <span class="stat-value" id="stat-drinks">13,500</span>
-                            <span class="stat-label">飲品資料</span>
-                        </article>
-                        <article class="stat-card">
-                            <span class="stat-value" id="stat-price">$25–135</span>
-                            <span class="stat-label">價格區間</span>
-                        </article>
-                        <article class="stat-card">
-                            <span class="stat-value" id="stat-updated">2026-04-18</span>
-                            <span class="stat-label">資料更新</span>
-                        </article>
+                        <article class="stat-card"><span class="stat-value" id="stat-brands">—</span><span class="stat-label">品牌名稱</span></article>
+                        <article class="stat-card"><span class="stat-value" id="stat-drinks">—</span><span class="stat-label">手錄品項</span></article>
+                        <article class="stat-card"><span class="stat-value" id="stat-links">—</span><span class="stat-label">有品名來源</span></article>
+                        <article class="stat-card"><span class="stat-value" id="stat-prices">—</span><span class="stat-label">有分區牌價</span></article>
                     </div>
                 </div>
-
-                <aside class="hero-panel reveal">
-                    <div class="panel-label">MARKET SNAPSHOT</div>
-                    <h2>先掌握市場，再決定今天怎麼喝</h2>
-                    <p class="panel-copy">
-                        不用一開始就背品牌或刷整張菜單。先記住市場裡最常見的幾個訊號，等一下進入 Finder 時會順很多。
-                    </p>
-
-                    <div class="hero-snapshot-grid">
-                        <article class="snapshot-card">
-                            <span class="mini-label">平均改無糖</span>
-                            <strong id="hero-sugar-drop">-150 kcal</strong>
-                            <p>甜度一降，茶底通常也會更明顯。</p>
-                        </article>
-                        <article class="snapshot-card">
-                            <span class="mini-label">最大宗類型</span>
-                            <strong id="hero-top-category">果汁茶類</strong>
-                            <p id="hero-top-category-copy">目前最多人喝的市場主流。</p>
-                        </article>
-                        <article class="snapshot-card">
-                            <span class="mini-label">無糖基準杯</span>
-                            <strong id="hero-zero-sugar">1,000+</strong>
-                            <p>先喝基準杯，比一直猜品牌更快。</p>
-                        </article>
-                    </div>
-
-                    <div class="panel-note">
-                        真正影響喜歡與否的，通常是茶底、奶體、配料和甜度的組合，不是只看品名。
+                <aside class="hero-panel">
+                    <div class="panel-label">TASTING NOTES · 選杯小抄</div>
+                    <svg class="cups" viewBox="0 0 344 142" aria-hidden="true">
+                        <defs>
+                            <path id="glass" d="M-37 20H37L28 118Q27 125 21 125H-21Q-27 125-28 118Z"/>
+                            <path id="lid" d="M-40 20H40M8 18L16 -3"/>
+                            <g id="cube" fill="#fff" opacity=".55" stroke="none">
+                                <rect x="-22" y="33" width="20" height="20" rx="5" transform="rotate(12 -12 43)"/>
+                                <rect x="3" y="35" width="22" height="22" rx="5" transform="rotate(-13 14 46)"/>
+                            </g>
+                        </defs>
+                        <g stroke="#573f2b" stroke-linecap="round" stroke-width="3">
+                            <g transform="translate(61 6) rotate(-7 0 65)">
+                                <use href="#glass" fill="#b9d4aa"/><use href="#lid"/><use href="#cube"/>
+                                <path d="M0 95Q-28 84-11 66Q6 74 0 95Q-2 74 20 69Q21 90 0 95" fill="#568865" stroke="none"/>
+                            </g>
+                            <g transform="translate(172 10)">
+                                <use href="#glass" fill="#f1bd83"/><use href="#lid"/><use href="#cube"/>
+                                <g fill="#573f2b"><circle cx="-14" cy="109" r="6"/><circle cx="1" cy="111" r="6"/><circle cx="16" cy="109" r="6"/><circle cx="-5" cy="96" r="6"/><circle cx="10" cy="94" r="6"/></g>
+                            </g>
+                            <g transform="translate(283 6) rotate(7 0 65)">
+                                <use href="#glass" fill="#e79769"/><use href="#lid"/><use href="#cube"/>
+                                <circle cy="87" r="20" stroke="#fff4d5" fill="#f8c337"/>
+                                <path d="M0 67V107M-20 87H20M-14 73L14 101M-14 101L14 73" stroke="#fff4d5" stroke-width="2"/>
+                            </g>
+                        </g>
+                    </svg>
+                    <h2>從這三杯開始</h2>
+                    <div class="examples">
+                        <a href="?q=先喝道+四季春#finder">喝茶香　<b>四季春茶王</b><span>↗</span></a>
+                        <a href="?brand=可不可熟成紅茶&amp;q=白玉歐蕾#finder">想咀嚼　<b>白玉歐蕾</b><span>↗</span></a>
+                        <a href="?q=萬波+紅蘋島嶼#finder">愛果香　<b>紅蘋島嶼</b><span>↗</span></a>
                     </div>
                 </aside>
             </div>
         </section>
 
+        <section class="section section-finder" id="finder" tabindex="-1">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">DRINK FINDER</div>
+                    <h2>找飲料</h2>
+                    <p>手錄品項未逐杯查證。預算按區間最高價篩選，不含加料費。請以門市供應為準。</p>
+                </div>
+                <div class="finder-shell">
+                    <label class="control-field control-search">
+                        <span>搜尋關鍵字</span>
+                        <input type="search" maxlength="80" id="search-bar" placeholder="試試「四季春」或「50嵐 波霸」">
+                    </label>
+                    <div class="route-buttons finder-route-buttons" id="finder-route-buttons" role="group" aria-label="口味與快速篩選"></div>
+                    <div class="controls-grid">
+                        <label class="control-field"><span>預算上限 NT$</span>
+                            <input type="number" min="0" max="9999" step="1" inputmode="numeric" id="budget" placeholder="不限"></label>
+                        <label class="control-field"><span>資料來源</span>
+                            <select id="source">
+                                <option value="manual">手錄品項</option>
+                                <option value="linked">有品名來源</option>
+                                <option value="priced">只看官網牌價</option>
+                                <option value="all">含模擬組合</option>
+                            </select></label>
+                        <label class="control-field"><span>品牌</span>
+                            <select id="brand-filter"><option value="ALL">所有品牌</option></select></label>
+                        <label class="control-field"><span>類型</span>
+                            <select id="category-filter"><option value="ALL">所有類型</option></select></label>
+                        <label class="control-field"><span>可不可牌價地區</span>
+                            <select id="region"><option value="">全部地區</option></select></label>
+                        <label class="control-field"><span>排序</span>
+                            <select id="sort-select">
+                                <option value="recommended">有來源優先</option>
+                                <option value="price-asc">價格低到高</option>
+                                <option value="price-desc">價格高到低</option>
+                                <option value="nosugar-asc">無糖估計熱量低到高</option>
+                                <option value="normal-desc">正常糖估計熱量高到低</option>
+                            </select></label>
+                        <label class="control-field"><span>點單甜度</span>
+                            <select id="sugar"><option>甜度先詢問</option><option>無糖</option><option>微糖</option><option>半糖</option><option>少糖</option><option>正常糖</option></select></label>
+                        <label class="control-field"><span>點單冰量</span>
+                            <select id="ice"><option>冰量先詢問</option><option>去冰</option><option>微冰</option><option>少冰</option><option>正常冰</option></select></label>
+                    </div>
+                    <label class="exclude"><input type="checkbox" id="exclude">略過品名含常見配料的飲料</label>
+                    <p class="explain">配料只看品名，無法排除所有成分。甜度和冰量只寫入點單，請先問能否調整。</p>
+                    <div class="finder-actions">
+                        <a class="button button-primary" id="to-results" href="#results">看結果</a>
+                        <button class="text-button" id="clear-filters" type="button">清除篩選</button>
+                    </div>
+                </div>
+                <div class="results-head">
+                    <h2 id="results" tabindex="-1">選杯清單</h2>
+                    <span id="results-count" role="status">載入中…</span>
+                </div>
+                <div class="active-tags" id="active-tags"></div>
+                <p class="results-helper" id="results-helper"></p>
+                <div class="drinks-grid" id="drinks-grid"></div>
+                <div class="load-more-wrap">
+                    <button class="button button-secondary load-more" id="load-more" type="button" hidden>再看更多</button>
+                </div>
+                <noscript>搜尋需啟用 JavaScript，也可查看 <a href="https://github.com/voidful/shake/blob/main/data/menu-sources.json">品名來源</a>。</noscript>
+            </div>
+        </section>
+
+        <dialog aria-labelledby="order-title" id="receipt">
+            <form method="dialog">
+                <h2 id="order-title">我的點單</h2>
+                <p>請向店員確認供應、配料和價格。這裡只產生文字。</p>
+                <textarea id="draft" aria-label="點單內容" rows="5" readonly></textarea>
+                <div class="finder-actions">
+                    <button type="button" class="button button-primary" id="copy">複製點單</button>
+                    <button class="text-button">關閉</button>
+                </div>
+                <p id="copy-status" role="status"></p>
+            </form>
+        </dialog>
+
         <section class="section" id="industry">
             <div class="container">
-                <div class="section-heading reveal">
+                <div class="section-heading">
                     <div class="eyebrow">INDUSTRY MAP</div>
                     <h2>台灣手搖杯產業，大致能看成 6 種風格</h2>
                     <p>
@@ -113,42 +176,42 @@
                 </div>
 
                 <div class="industry-grid">
-                    <article class="industry-card reveal">
+                    <article class="industry-card">
                         <div class="industry-index">01</div>
                         <h3>經典宗師</h3>
                         <p>定義大家對手搖的共同記憶，從珍奶、四季春、國民奶茶建立基準口味。</p>
                         <div class="industry-brands">50嵐・清心福全・春水堂・翰林茶館</div>
                     </article>
 
-                    <article class="industry-card reveal">
+                    <article class="industry-card">
                         <div class="industry-index">02</div>
                         <h3>文青茶感</h3>
                         <p>強調熟成、焙火、茶韻與空間感，適合想喝出茶底差異的人。</p>
                         <div class="industry-brands">可不可熟成紅茶・得正・八曜和茶・不要對我尖叫</div>
                     </article>
 
-                    <article class="industry-card reveal">
+                    <article class="industry-card">
                         <div class="industry-index">03</div>
                         <h3>果茶派</h3>
                         <p>主打清爽、果香與季節感，常常是怕膩、怕厚的人最容易愛上的路線。</p>
                         <div class="industry-brands">麻古茶坊・大苑子・Mr.Wish・初韻</div>
                     </article>
 
-                    <article class="industry-card reveal">
+                    <article class="industry-card">
                         <div class="industry-index">04</div>
                         <h3>咀嚼狂粉</h3>
                         <p>把配料當成主角，珍珠、粉粿、草仔粿、凍類本身就是品牌辨識度。</p>
                         <div class="industry-brands">珍煮丹・五桐號・一沐日・魚池貳壹</div>
                     </article>
 
-                    <article class="industry-card reveal">
+                    <article class="industry-card">
                         <div class="industry-index">05</div>
                         <h3>濃奶厚感</h3>
                         <p>重視奶體、厚度與滿足感，從鮮奶茶、厚奶到燕麥奶都是這條線的延伸。</p>
                         <div class="industry-brands">迷客夏・十杯・上宇林・約翰紅茶公司</div>
                     </article>
 
-                    <article class="industry-card reveal">
+                    <article class="industry-card">
                         <div class="industry-index">06</div>
                         <h3>區域強權</h3>
                         <p>很多人的命定品牌不是全國連鎖，而是只在某座城市很強、很有在地感的那一家。</p>
@@ -160,7 +223,7 @@
 
         <section class="section section-contrast" id="formula">
             <div class="container">
-                <div class="section-heading reveal">
+                <div class="section-heading">
                     <div class="eyebrow">CHOOSING FORMULA</div>
                     <h2>選到喜歡的手搖，不靠運氣，靠順序</h2>
                     <p>
@@ -171,32 +234,32 @@
 
                 <div class="formula-layout">
                     <div class="formula-grid">
-                        <article class="formula-card reveal">
+                        <article class="formula-card">
                             <span class="formula-step">STEP 1</span>
                             <h3>先決定今天要茶感、奶感還是果感</h3>
                             <p>你是在找清爽、厚感、香氣，還是純粹的解渴？先決定體感，方向就會縮很快。</p>
                         </article>
 
-                        <article class="formula-card reveal">
+                        <article class="formula-card">
                             <span class="formula-step">STEP 2</span>
                             <h3>再決定要不要咀嚼</h3>
                             <p>很多人以為自己愛某品牌，其實是愛珍珠、凍類或粉粿的口感組合。</p>
                         </article>
 
-                        <article class="formula-card reveal">
+                        <article class="formula-card">
                             <span class="formula-step">STEP 3</span>
                             <h3>甜度不只影響甜，也影響茶香</h3>
-                            <p>正常糖到無糖平均可差約 150 kcal，同時也會明顯改變茶底被感受到的方式。</p>
+                            <p>甜度選項各店不同。想保留茶香，可以先問店員這杯能不能做微糖或無糖。</p>
                         </article>
 
-                        <article class="formula-card reveal">
+                        <article class="formula-card">
                             <span class="formula-step">STEP 4</span>
-                            <h3>最後才用價格與熱量做現實收斂</h3>
-                            <p>先找到風味方向，再看預算和負擔，比一開始就只盯價格更容易喝到對味的那杯。</p>
+                            <h3>核對杯型與門市價格</h3>
+                            <p>記得核對杯型、門市和加料費。總價有上限時，點單前再確認一次。</p>
                         </article>
                     </div>
 
-                    <aside class="formula-callout reveal">
+                    <aside class="formula-callout">
                         <div class="callout-label">搖杯誌的選杯公式</div>
                         <h3>茶底 × 奶體/果體 × 咀嚼 × 甜度</h3>
                         <p>
@@ -216,7 +279,7 @@
 
         <section class="section" id="atlas">
             <div class="container">
-                <div class="section-heading reveal">
+                <div class="section-heading">
                     <div class="eyebrow">CATEGORY ATLAS</div>
                     <h2>先認識類型，會比背品牌更有用</h2>
                     <p>
@@ -229,76 +292,6 @@
             </div>
         </section>
 
-        <section class="section section-finder" id="finder">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <div class="eyebrow">DRINK FINDER</div>
-                    <h2>從感覺出發，找到真正想喝的那杯</h2>
-                    <p>
-                        先選路線，再搭配搜尋、品牌與類型篩選。
-                        這裡不是純列表，而是幫你縮小到比較有可能喜歡的範圍。
-                    </p>
-                </div>
-
-                <div class="finder-shell reveal">
-                    <div class="route-buttons finder-route-buttons" id="finder-route-buttons"></div>
-
-                    <div class="route-story" id="route-story"></div>
-
-                    <div class="controls-grid">
-                        <label class="control-field control-search">
-                            <span>搜尋關鍵字</span>
-                            <input type="text" id="search-bar" placeholder="搜尋飲料、類型、品牌風格，例如：波霸、熟成、果茶">
-                        </label>
-
-                        <label class="control-field">
-                            <span>品牌</span>
-                            <select id="brand-filter">
-                                <option value="ALL">所有品牌</option>
-                            </select>
-                        </label>
-
-                        <label class="control-field">
-                            <span>類型</span>
-                            <select id="category-filter">
-                                <option value="ALL">所有類型</option>
-                            </select>
-                        </label>
-
-                        <label class="control-field">
-                            <span>排序</span>
-                            <select id="sort-select">
-                                <option value="recommended">推薦排序</option>
-                                <option value="price-asc">價格低到高</option>
-                                <option value="price-desc">價格高到低</option>
-                                <option value="nosugar-asc">無糖熱量低到高</option>
-                                <option value="normal-desc">正常糖熱量高到低</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="finder-actions">
-                        <div class="active-tags" id="active-tags"></div>
-                        <button class="text-button" id="clear-filters" type="button">清除篩選</button>
-                    </div>
-
-                    <div class="finder-insights" id="finder-insights"></div>
-                </div>
-
-                <div class="results-head reveal">
-                    <h2>推薦清單</h2>
-                    <span id="results-count">載入中...</span>
-                </div>
-
-                <p class="results-helper reveal" id="results-helper"></p>
-
-                <div class="drinks-grid" id="drinks-grid"></div>
-
-                <div class="load-more-wrap">
-                    <button class="button button-secondary load-more" id="load-more" type="button">再看更多</button>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="site-footer">
@@ -306,7 +299,7 @@
             <div>
                 <div class="footer-brand">搖杯誌 SHAKE</div>
                 <p class="footer-copy">
-                    不是只幫你點一杯，而是幫你理解台灣手搖杯的市場、類型與選擇邏輯。
+                    手錄與模擬資料來自 2026-04-18 版本，僅供選杯參考。
                 </p>
             </div>
 
@@ -318,12 +311,13 @@
             </div>
 
             <div class="footer-meta">
-                <span>資料更新：<strong id="data-updated">2026-04-18</strong></span>
-                <span>資料來源：<code>drink-database.json</code></span>
+                <span>品名連結查閱日 <strong id="data-updated">—</strong></span>
+                <span><a href="https://github.com/voidful/shake/blob/main/SOURCES.md">資料來源與限制</a></span>
             </div>
         </div>
     </footer>
 
+    <script src="catalog.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

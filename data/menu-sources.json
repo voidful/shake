@@ -1,0 +1,84 @@
+{
+  "checked": "2026-12-27",
+  "regions": {
+    "taipei_keelung_outlying": "北部及離島",
+    "other_regions": "其他地區",
+    "department_store": "商場特規店"
+  },
+  "sources": [
+    {
+      "brand": "可不可熟成紅茶",
+      "url": "https://kebuke.com/menu/",
+      "items": {
+        "熟成紅茶": {"size":"L","standardKcal":200,"prices":{"taipei_keelung_outlying":40,"other_regions":35,"department_store":50}},
+        "胭脂紅茶": {"size":"L","standardKcal":200,"prices":{"taipei_keelung_outlying":50,"other_regions":45,"department_store":60}},
+        "春芽冷露": {"size":"L","standardKcal":211,"prices":{"taipei_keelung_outlying":45,"other_regions":40,"department_store":55}},
+        "白玉歐蕾": {"size":"L","standardKcal":492,"prices":{"taipei_keelung_outlying":70,"other_regions":70,"department_store":80}}
+      }
+    },
+    {
+      "brand": "先喝道",
+      "url": "https://www.taotaotea.com.tw/pages/taiwan-spring-oolong",
+      "items": {"四季春茶王":{"size":"L","standardKcal":182,"note":"官網建議無糖或微糖，微冰或少冰。"}}
+    },
+    {
+      "brand": "先喝道",
+      "url": "https://www.taotaotea.com.tw/pages/drinks",
+      "items": {"英式玫瑰鮮奶拿鐵":{},"英式水果茶":{},"輕焙穀麥茶":{}}
+    },
+    {
+      "brand": "萬波島嶼紅茶",
+      "url": "https://www.wanpotea.com/drink",
+      "items": {"蘭葉那堤":{},"紅豆粉粿鮮奶":{},"紅蘋島嶼":{},"金萱珍波粉":{}}
+    },
+    {
+      "brand": "清心福全",
+      "url": "https://www.chingshin.tw/product/oolong-green-tea",
+      "items": {"烏龍綠茶":{}}
+    },
+    {
+      "brand": "清心福全",
+      "url": "https://www.chingshin.tw/product/plum-green-tea",
+      "items": {"梅子綠茶":{}}
+    },
+    {
+      "brand": "清心福全",
+      "url": "https://www.chingshin.tw/product/yogurt-green-tea",
+      "items": {"優多綠茶":{}}
+    },
+    {
+      "brand": "50嵐",
+      "url": "https://madestudio.com.tw/zh/food/50lan-menu/",
+      "type": "secondary",
+      "items": {"1號 四季春珍波椰":{"size":"L","quotedRange":[45,50],"note":"第三方列四季春珍波椰大杯北區 50、高雄區 45 元。1 號是別稱，請向門市確認。"}}
+    },
+    {
+      "brand": "得正",
+      "url": "https://dejeng.com/drinks/",
+      "items": {"春烏龍":{},"檸檬春烏龍":{},"芝士奶蓋春烏龍":{}}
+    },
+    {
+      "brand": "迷客夏",
+      "url": "https://www.milksha.com/products.php",
+      "items": {"珍珠大正紅茶拿鐵":{}}
+    },
+    {
+      "brand": "麻古茶坊",
+      "type": "news",
+      "url": "https://www.macutea.com.tw/news_detail.php?id=6755",
+      "items": {"高山金萱茶":{}}
+    },
+    {
+      "brand": "麻古茶坊",
+      "type": "news",
+      "url": "https://www.macutea.com.tw/news_detail.php?id=4612",
+      "items": {"楊枝甘露2.0":{"note":"季節品項，供應時間請向門市確認。"}}
+    },
+    {
+      "brand": "麻古茶坊",
+      "type": "news",
+      "url": "https://www.macutea.com.tw/news_detail.php?id=9801",
+      "items": {"芝芝葡萄果粒":{"note":"季節品項，供應時間請向門市確認。"}}
+    }
+  ]
+}

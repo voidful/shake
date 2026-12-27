@@ -343,7 +343,7 @@ button {
 
 .stat-card {
     backdrop-filter: blur(18px);
-    min-height: 132px;
+    min-height: 0;
     padding: 22px 20px;
 }
 
@@ -924,7 +924,7 @@ button {
 .drink-note {
     color: var(--ink-soft);
     font-size: 0.95rem;
-    min-height: 3.4em;
+    min-height: 0;
 }
 
 .drink-metrics {
@@ -1123,4 +1123,147 @@ button {
         flex-direction: column;
         gap: 8px;
     }
+}
+
+/* Drink finder and order sheet */
+:root {
+    --tea: #35694e;
+    --amber: #a54b20;
+    --amber-deep: #93451f;
+    --ink-faint: #735e51;
+}
+[hidden] { display: none !important; }
+:focus-visible, .control-field :is(input,select):focus-visible {
+    outline: 3px solid #1e694c;
+    outline-offset: 4px;
+}
+:target, :focus { scroll-margin-top: 110px; }
+.skip {
+    position: fixed;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    padding: 12px 18px;
+    background: white;
+}
+.skip:focus { top: 10px; }
+.hero-panel { overflow: clip; }
+.hero { padding-block: 52px 30px; }
+.cups { display: block; width: min(88%, 340px); margin: 20px auto 28px; }
+.examples a {
+    border-top: 1px solid var(--line);
+    display: block;
+    color: var(--tea);
+    margin-top: 14px;
+    padding-top: 14px;
+    min-height: 44px;
+}
+.examples span { float: right; }
+.examples a:hover, .reference { text-decoration: underline; text-underline-offset: 4px; }
+.stat-card { padding: 16px 10px; text-align: center; }
+.stat-value { font-size: 1.6rem; }
+.stat-label { font-size: .87rem; }
+.section-finder { padding-top: 32px; }
+.finder-shell { padding: clamp(16px, 3vw, 32px); }
+.finder-route-buttons { margin: 18px 0; gap: 8px; }
+.finder-route-buttons .route-button {
+    min-height: 44px;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 24px;
+    border-color: #a89a8c;
+    font-weight: 700;
+}
+.finder-route-buttons .route-button.is-active {
+    color: white;
+    background: var(--tea);
+    border-color: var(--tea);
+}
+.controls-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.control-field input, .control-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    border: 1px solid #968478;
+    padding-inline: 12px;
+    font-size: 1rem;
+}
+.control-field span { letter-spacing: .01em; }
+[aria-invalid="true"] { border-color: #ad372a !important; }
+.exclude { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 44px; }
+.exclude input { width: 20px; height: 20px; accent-color: var(--tea); }
+.explain, .legacy { font-size: .93rem; color: var(--ink-soft); }
+.finder-actions { justify-content: flex-start; flex-direction: row; align-items: center; flex-wrap: wrap; }
+.finder-actions .button, .nav-cta { width: auto; }
+.text-button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.active-tags span { overflow-wrap: anywhere; max-width: 100%; margin-bottom: 10px; }
+.drinks-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 315px), 1fr)); }
+.drink-card { min-width: 0; gap: 12px; overflow-wrap: anywhere; }
+.drink-card h3 { margin: 0; line-height: 1.4; }
+.drink-card small { font-size: .85em; color: var(--ink-soft); }
+.drink-card .price { font-size: 1.18rem; color: var(--amber-deep); }
+.drink-card .drink-note { margin: 0; color: var(--ink-soft); }
+.drink-card-top { flex-wrap: wrap; }
+.drink-card a { color: var(--tea); font-weight: bold; }
+.order { margin-top: auto; cursor: pointer; width: 100%; border-color: var(--tea); }
+summary { cursor: pointer; padding-block: 6px; }
+dialog {
+    background: var(--paper-strong);
+    color: var(--ink);
+    border: 0;
+    border-radius: 24px;
+    padding: clamp(18px, 5vw, 32px);
+    width: min(calc(100% - 32px), 420px);
+    margin: auto;
+}
+dialog::backdrop { background: #34241388; }
+textarea {
+    color: var(--ink);
+    font: inherit;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--tea);
+    border-radius: 12px;
+    margin-top: 18px;
+}
+#copy-status { min-height: 2em; margin-top: 12px; }
+@media (max-width: 1080px) {
+    .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .hero-panel { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; }
+    .hero-panel h2, .hero-panel .panel-label { display: none; }
+    .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 840px) {
+    .nav-cta { display: inline-flex; min-height: 44px; padding: 8px 18px; }
+    .nav-links { display: none; }
+    .hero { padding-block: 24px 12px; }
+    .hero-stats { gap: 7px; margin-top: 20px; }
+    .hero-actions { flex-direction: row; flex-wrap: wrap; margin-top: 16px; gap: 8px; }
+    .hero-actions .button { flex: 1 0 auto; width: auto; padding: 12px; }
+    .hero-description { font-size: 1rem; margin-top: 16px; }
+    .stat-card { padding: 10px 2px; border-radius: 14px; }
+    .stat-label { font-size: .8rem; margin-top: 2px; }
+    .finder-route-buttons .route-button { padding: 7px 11px; font-size: .92rem; }
+    .section-heading { gap: 8px; margin-bottom: 18px; }
+    .section-heading p { font-size: 1rem; }
+}
+@media (max-width: 560px) {
+    :target, :focus { scroll-margin-top: 16px; }
+    .site-nav .nav-inner { min-height: 68px; gap: 6px; }
+    .hero-panel { display: block; padding: 14px 20px; }
+    .cups { width: 75%; margin: 4px auto; }
+    .examples a { margin: 6px 0 0; padding-top: 8px; }
+    .controls-grid { gap: 10px; }
+    .control-field select { padding-inline: 6px; font-size: .95rem; }
+    .finder-actions { gap: 12px; }
+    .finder-actions .button { padding: 12px 18px; }
+    .stat-label { display: block; font-size: .75rem; }
+    .stat-value { font-size: 1.4rem; }
+}
+@media (max-width: 359px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, html { scroll-behavior: auto; transition: none !important; animation: none !important; }
 }
