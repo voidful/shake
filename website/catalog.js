@@ -87,6 +87,15 @@ const Catalog = (() => {
         }[sort]);
     }
 
+    // An unselected region uses the highest listed price. Only suggest a
+    // location when a price for that exact location survives all filters.
+    function matchingRegions(catalog, options, regions) {
+        if (options.budget === "" && options.route !== "budget") return [];
+        return Object.keys(regions).filter(region => region !== options.region &&
+            find(catalog, {...options, region}).some(d =>
+                d.source?.prices && Object.hasOwn(d.source.prices, region)));
+    }
+
     function priceText(d, regions, region) {
         const amount = d.min === d.max ? d.min : d.min + "–" + d.max;
         const label = d.source?.prices ? (regions[region] || "各區") + "牌價" :
@@ -94,6 +103,6 @@ const Catalog = (() => {
         return `${label} NT$${amount}`;
     }
 
-    return {routes, toppings, build, find, priceText};
+    return {routes, toppings, build, find, matchingRegions, priceText};
 })();
 if (typeof module !== "undefined") module.exports = Catalog;

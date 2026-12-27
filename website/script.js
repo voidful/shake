@@ -116,7 +116,14 @@ function start([raw, manual, refs]) {
         if (!event.isComposing && event.key === "Enter") moveTo("results");
     };
 
-    function update() {
+    function update(event) {
+        const budget = fields.budget;
+        if (event?.isComposing && event.target === budget) return;
+        if (/[０-９]/.test(budget.value)) {
+            const caret = budget.selectionStart;
+            budget.value = budget.value.replace(/[０-９]/g, digit => digit.normalize("NFKC"));
+            budget.setSelectionRange(caret, caret);
+        }
         const state = {route};
         const params = new URLSearchParams();
         const tags = [];
@@ -153,8 +160,25 @@ function start([raw, manual, refs]) {
             : "牌價按地區顯示。一般估價與估計熱量來自舊資料，不隨點單調整。";
         $("to-results").textContent = bad ? "預算請填 0–9999 整數" : `看 ${number(matches.length)} 杯 ↓`;
         if (!matches.length) {
-            const message = bad ? "預算請填 0–9999 的整數。" : "找不到符合條件的飲料，試試放寬預算或改選手錄品項。";
-            $("results-count").textContent = message;
+            const areas = bad ? [] : Catalog.matchingRegions(rows, state, refs.regions);
+            if (areas.length) {
+                $("to-results").textContent = `查看 ${areas.length} 個符合預算的地區 ↓`;
+                $("results-count").textContent = state.region
+                    ? "所選地區沒有符合的飲料。其他地區有符合預算的牌價，請選實際購買地區。"
+                    : "各區價格不同，未選地區時依最高價篩選。請選符合預算的購買地區。";
+                for (const region of areas) {
+                    const view = el("button", "button button-primary", "查看" + refs.regions[region]);
+                    view.onclick = () => {
+                        fields.region.value = region;
+                        update();
+                        moveTo("results");
+                    };
+                    grid.append(view);
+                }
+            } else {
+                $("results-count").textContent = bad ? "預算請填 0–9999 的整數。"
+                    : "找不到符合條件的飲料，試試放寬預算或改選手錄品項。";
+            }
             const again = el("button", "button button-secondary", "重設並重新搜尋");
             again.onclick = reset;
             grid.append(again);
@@ -209,12 +233,22 @@ function start([raw, manual, refs]) {
                 $("copy-status").textContent = "";
                 $("draft").value = `${d.brand} ${d.name} ${d.size} 一杯\n${fields.sugar.value}、${fields.ice.value}，不另加料\n${cost}，請確認售價與能否調整。`;
                 dialog.showModal();
+                $("draft").focus();
             };
             article.append(order);
         }
         article.append(detail);
         return article;
     }
+
+    dialog.addEventListener("keydown", event => {
+        if (event.key !== "Tab" || event.ctrlKey || event.metaKey || event.altKey) return;
+        const first = $("draft");
+        const last = dialog.querySelector(".text-button");
+        if (event.target !== (event.shiftKey ? first : last)) return;
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    });
 
     $("copy").onclick = async () => {
         try {

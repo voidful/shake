@@ -68,3 +68,15 @@ test("CLI returns JSON, an honest empty result, or a nonzero usage error", () =>
     assert.equal(cli("--region", "unknown").status, 2);
     assert.equal(cli("--budget", "-2").status, 2);
 });
+
+test("zero results can point to exact regional prices without overriding the budget", () => {
+    const options = {source: "priced", q: "可不可 熟成紅茶", budget: "40", region: ""};
+    const areas = extra => C.matchingRegions(rows, {...options, ...extra}, sources.regions);
+    assert.equal(find(options).length, 0);
+    assert.deepEqual(areas(), ["taipei_keelung_outlying", "other_regions"]);
+    assert.deepEqual(areas({budget: "39", region: "taipei_keelung_outlying"}), ["other_regions"]);
+    assert.deepEqual(areas({budget: "34"}), []);
+    assert.deepEqual(areas({route: "chewy"}), []);
+    assert.deepEqual(areas({brand: "50嵐"}), []);
+    assert.equal(options.region, "");
+});
